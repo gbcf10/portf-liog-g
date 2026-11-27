@@ -881,6 +881,158 @@ h3 {
   color: #22c55e;
 }
 
+.product-card.reverse {
+  grid-template-columns: 0.85fr 1.15fr;
+}
+
+.product-card.reverse .product-visual {
+  order: -1;
+}
+
+.gestao-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.1rem 0 1.5rem;
+}
+
+.gestao-chips span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(59, 130, 246, 0.08);
+  color: var(--silver);
+}
+
+.gestao-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.gestao-features .card {
+  padding: 1.25rem;
+}
+
+.gestao-features .card h3 {
+  font-size: 1rem;
+}
+
+.gestao-features .card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dash-mock {
+  width: min(340px, 100%);
+  background: rgba(5, 11, 22, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.1rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.dash-mock-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.9rem;
+}
+
+.dash-mock-head strong {
+  font-size: 0.95rem;
+}
+
+.dash-mock-head small,
+.dash-mock-stats small,
+.dash-mock-alert small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.dash-mock-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.dash-mock-stats div {
+  padding: 0.6rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dash-mock-stats small {
+  display: block;
+}
+
+.dash-mock-stats strong {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.dash-mock-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45rem;
+  height: 90px;
+  margin: 1rem 0;
+  padding: 0 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dash-mock-chart span {
+  flex: 1;
+  height: var(--h);
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  opacity: 0.85;
+}
+
+.dash-mock-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-top: 0.5rem;
+}
+
+.dash-mock-alert > span {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: #fff;
+}
+
+.dash-mock-alert strong {
+  display: block;
+  font-size: 0.82rem;
+}
+
+.dash-mock-alert.warn {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.dash-mock-alert.warn > span {
+  background: #f59e0b;
+}
+
+.dash-mock-alert.ok > span {
+  background: #22c55e;
+}
+
 .payment-methods {
   display: flex;
   flex-wrap: wrap;
@@ -1053,6 +1205,28 @@ footer {
   }
 
   .product-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .gestao-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .product-card.reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card.reverse .product-visual {
+    order: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .gestao-features {
     grid-template-columns: 1fr;
   }
 }
